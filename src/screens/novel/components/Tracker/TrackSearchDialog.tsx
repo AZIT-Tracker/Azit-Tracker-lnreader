@@ -22,8 +22,13 @@ import {
 } from '@services/Trackers/azit';
 import AzitCreateDialog from './AzitCreateDialog';
 import { getNovelChapters } from '@database/queries/ChapterQueries';
-import { getPlugin } from '@plugins/pluginManager';
 import { NovelInfo } from '@database/types';
+/** Loaded on first use: the plugin manager brings its encryption library with it, which the dialog only needs
+ * when Azit creates a title (and which the component tests do not load). */
+const getPlugin = (pluginId: string) =>
+  (
+    require('@plugins/pluginManager') as typeof import('@plugins/pluginManager')
+  ).getPlugin(pluginId);
 
 /** The novel's page on its site (Azit keeps it as the title's shortcut). */
 const novelPageUrl = (novel: NovelInfo): string | null => {
