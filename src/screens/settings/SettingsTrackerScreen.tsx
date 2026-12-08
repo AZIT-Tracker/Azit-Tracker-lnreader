@@ -217,7 +217,7 @@ const TrackerScreen = ({ navigation }: TrackerSettingsScreenProps) => {
                   <List.Item
                     title={`${azitQueued} update(s) waiting for Azit`}
                     description="Kept while Azit could not be reached: tap to send them now"
-                      onPress={async () => {
+                    onPress={async () => {
                       const auth = getAzitAuth();
                       const sent = auth ? await flushQueue(auth) : 0;
                       setAzitQueued(getQueue().length);
@@ -317,8 +317,8 @@ const TrackerScreen = ({ navigation }: TrackerSettingsScreenProps) => {
               credentialLoginTracker === 'Kitsu'
                 ? 'Email'
                 : credentialLoginTracker === 'Azit'
-                ? 'Azit address (http://192.168.1.20:8080)'
-                : 'Username'
+                  ? 'Azit address (http://192.168.1.20:8080)'
+                  : 'Username'
             }
             passwordLabel={
               credentialLoginTracker === 'Azit'
