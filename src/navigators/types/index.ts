@@ -219,7 +219,7 @@ export type CodeSnippetsScreenProps = NativeStackScreenProps<
 
 declare global {
   namespace ReactNavigation {
-    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+    // oxlint-disable-next-line typescript/no-empty-object-type
     interface RootParamList extends RootStackParamList {}
   }
 }
