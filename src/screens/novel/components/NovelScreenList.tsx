@@ -42,7 +42,7 @@ import {
   useChapterBatchRequests,
   useChapterListStore,
 } from '@components/NativeChapterList';
-import { CHAPTER_BATCH_SIZE } from '@hooks/persisted/useNovel/types';
+import { CHAPTER_BATCH_SIZE } from '@database/constants';
 import { getChapter } from '@database/queries/ChapterQueries';
 
 type NovelScreenListProps = {
