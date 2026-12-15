@@ -33,6 +33,10 @@ export const getTracker = (name: TrackerName) => {
   return trackers[name];
 };
 
+export const getAllTrackerNames = (): TrackerName[] => {
+  return Object.keys(trackers) as TrackerName[];
+};
+
 export function useTracker() {
   const [oldTracker, setOldTracker] =
     useMMKVObject<TrackerMetadata>(OLD_TRACKER_KEY);
